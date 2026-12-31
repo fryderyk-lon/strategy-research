@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[[topic]]: problem statement</title><style>
+/* Plain page style for HTML deliverables. Inline this file in one <style> block. System fonts only, no decoration.
+   The page that inlines it must also: put <meta name="viewport" content="width=device-width, initial-scale=1"> in <head>; wrap each table in <div class="table-wrap">. */
+:root {
+  color-scheme: light;
+  --bg: #fff; --fg: #1a1a1a; --muted: #5a5a5a; --line: #d0d0d0; --shade: #f2f2f2; --link: #0b57d0;
+}
+html { font-size: 16px; }
+body {
+  margin: 0; padding: 1rem 1.25rem 3rem; background: var(--bg); color: var(--fg);
+  font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.3; margin: 1.6em 0 0.5em; }
+h1 { font-size: 1.6rem; margin-top: 0.5em; }
+h2 { font-size: 1.3rem; border-bottom: 1px solid var(--line); padding-bottom: 0.2em; }
+h3 { font-size: 1.1rem; }
+p, ul, ol { margin: 0.6em 0; }
+a { color: var(--link); }
+.table-wrap { overflow-x: auto; margin: 0.8em 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid var(--line); padding: 0.4em 0.7em; text-align: left; vertical-align: top; }
+th { background: var(--shade); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+code { background: var(--shade); padding: 0.1em 0.3em; border-radius: 3px; }
+pre { background: var(--shade); border: 1px solid var(--line); padding: 0.7em 0.9em; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+blockquote { margin: 0.8em 0; padding: 0.1em 1em; border-left: 3px solid var(--line); color: var(--muted); }
+/* Tabs without script, first choice: each tab is <details name="tabs"><summary>Title</summary>...</details>.
+   Second choice: <div class="tabs"> holding <section class="tab-section" id="..."> blocks and links to #id; all show until one is targeted. */
+details { border: 1px solid var(--line); border-radius: 4px; margin: 0.5em 0; }
+summary { cursor: pointer; padding: 0.5em 0.8em; background: var(--shade); font-weight: 600; }
+details > :not(summary) { margin-left: 0.8em; margin-right: 0.8em; }
+.tabs:has(.tab-section:target) .tab-section:not(:target) { display: none; }
+button { font: inherit; padding: 0.4em 0.9em; border: 1px solid var(--line); background: var(--shade); color: var(--fg); border-radius: 4px; cursor: pointer; }
+
+/* Issue tree: nested divs only, so branches are added or removed without computing coordinates */
+.fig{overflow-x:auto}.tree{display:flex;align-items:center;min-width:920px;line-height:1.45}
+.node{border:1px solid #789;border-radius:4px;background:#f4f6f8;color:#222;padding:8px 12px;box-sizing:border-box;flex:none}
+.root{width:190px;background:#e8eef5;font-weight:600}.branch{width:235px}
+.leaf{width:400px;background:#fff;border-color:#bbb}.leaf.first{background:#fff6dd;border-color:#c90}
+.dim{display:block;font-size:13px;font-weight:400;color:#555;margin-top:4px}
+.kids{position:relative;margin-left:22px}.kids::before{content:"";position:absolute;left:-22px;top:50%;width:22px;border-top:1px solid #999}
+.kid{position:relative;display:flex;align-items:center;padding:4px 0 4px 22px}
+.kid::before{content:"";position:absolute;left:0;top:50%;width:22px;border-top:1px solid #999}
+.kid::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid #999}
+.kid:first-child::after{top:50%}.kid:last-child::after{bottom:50%}.kid:only-child::after{display:none}
+
+body{max-width:1240px;margin:0 auto}
+.state{color:var(--muted)}.q{font-size:1.15rem;font-weight:600;border-left:4px solid #789;padding:.3em .8em}
+.tag{display:inline-block;font-size:12px;border:1px solid #888;border-radius:3px;padding:0 5px;margin-left:4px;color:#333;background:#fff;font-weight:400}
+.tag.new{background:#dff0ff;border-color:#3a7ab8}
+.leaf{width:470px}
+th:first-child,td:first-child{min-width:7em}
+</style></head><body>
+<!-- Copy this file and replace every [[...]]; delete this comment. Delete the parts marked "decision only" for exploratory work. Keep the headings, their numbers and their order; a deleted part leaves a gap in the numbers. Update this file in place; before a large change store the old one in archive/. -->
+<h1>[[topic]]: problem statement</h1>
+<p class="state">[[date]] | [[awaiting confirmation, confirmed or needs update]] | [[exploratory or decision]]</p>
+<h2>1. Question to answer</h2>
+<p class="q">[[one clear question that names the subject, period and scope]]</p>
+<h2>2. Reader and use</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody>
+<tr><td>Reader</td><td>[[who reads it and what they already know]]</td></tr>
+<tr><td>Use</td><td>[[what they will do with it]]</td></tr>
+<tr><td>Requester</td><td>[[who asked, and whether this was verified; write "user" if it is the user]]</td></tr>
+</tbody></table></div>
+<h2>3. Questions of concern</h2>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>Question</th><th>Source</th></tr></thead><tbody>
+<tr><td>1</td><td>[[question]]</td><td>[[user, requester or proposed addition]]</td></tr>
+<tr><td>2</td><td>[[question]]</td><td>[[source]]</td></tr>
+</tbody></table></div>
+<h2>4. Decision information (decision only)</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody>
+<tr><td>Decision maker and deadline</td><td>[[who decides, and when]]</td></tr>
+<tr><td>Options</td><td>[[existing options, including keeping things as they are; write "to be proposed by the research" if there is none]]</td></tr>
+<tr><td>Selection criteria</td><td>[[in order of importance]]</td></tr>
+</tbody></table></div>
+<h2>5. Scope</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody>
+<tr><td>Included</td><td>[[subjects, regions, period]]</td></tr>
+<tr><td>Excluded</td><td>[[content and reason]]</td></tr>
+<tr><td>Named cases or channels</td><td>[[names; write "none" if there is none]]</td></tr>
+<tr><td>Requirements on material</td><td>[[material that must be used or is preferred; write "none" if there is none]]</td></tr>
+</tbody></table></div>
+<h2>6. Known facts and existing views</h2>
+<ul><li>[[facts the user has provided]]</li><li>[[existing view, and what would show that it does not hold]]</li></ul>
+<h2>7. Form of delivery</h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody>
+<tr><td>Form and style</td><td>[[web page, Markdown or Word; user style or company style]]</td></tr>
+<tr><td>Length and references</td><td>[[approximate length, reference documents]]</td></tr>
+<tr><td>Deadline</td><td>[[date; write "not set" if there is none]]</td></tr>
+</tbody></table></div>
+<h2>8. To confirm</h2>
+<ul><li>[[one to three things that only the user can decide]]</li></ul><p><strong>Information needed from the user:</strong> [[material, interviews or requester opinions the AI cannot obtain; write "none" if there is none]]</p><p><strong>Defaults taken, open to change:</strong> [[content and reason]]</p>
+<h2>Changes in this version</h2>
+<!-- keep this heading and table only for an update -->
+<div class="table-wrap"><table><thead><tr><th>Change</th><th>Reason</th><th>Affected content</th></tr></thead><tbody>
+<tr><td>[[what was changed]]</td><td>[[new material, user's opinion or change of scope]]</td><td>[[files that have to change with it]]</td></tr>
+</tbody></table></div>
+</body></html>

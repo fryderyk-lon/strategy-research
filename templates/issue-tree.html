@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[[topic]]: issue tree</title><style>
+/* Plain page style for HTML deliverables. Inline this file in one <style> block. System fonts only, no decoration.
+   The page that inlines it must also: put <meta name="viewport" content="width=device-width, initial-scale=1"> in <head>; wrap each table in <div class="table-wrap">. */
+:root {
+  color-scheme: light;
+  --bg: #fff; --fg: #1a1a1a; --muted: #5a5a5a; --line: #d0d0d0; --shade: #f2f2f2; --link: #0b57d0;
+}
+html { font-size: 16px; }
+body {
+  margin: 0; padding: 1rem 1.25rem 3rem; background: var(--bg); color: var(--fg);
+  font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.3; margin: 1.6em 0 0.5em; }
+h1 { font-size: 1.6rem; margin-top: 0.5em; }
+h2 { font-size: 1.3rem; border-bottom: 1px solid var(--line); padding-bottom: 0.2em; }
+h3 { font-size: 1.1rem; }
+p, ul, ol { margin: 0.6em 0; }
+a { color: var(--link); }
+.table-wrap { overflow-x: auto; margin: 0.8em 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid var(--line); padding: 0.4em 0.7em; text-align: left; vertical-align: top; }
+th { background: var(--shade); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+code { background: var(--shade); padding: 0.1em 0.3em; border-radius: 3px; }
+pre { background: var(--shade); border: 1px solid var(--line); padding: 0.7em 0.9em; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+blockquote { margin: 0.8em 0; padding: 0.1em 1em; border-left: 3px solid var(--line); color: var(--muted); }
+/* Tabs without script, first choice: each tab is <details name="tabs"><summary>Title</summary>...</details>.
+   Second choice: <div class="tabs"> holding <section class="tab-section" id="..."> blocks and links to #id; all show until one is targeted. */
+details { border: 1px solid var(--line); border-radius: 4px; margin: 0.5em 0; }
+summary { cursor: pointer; padding: 0.5em 0.8em; background: var(--shade); font-weight: 600; }
+details > :not(summary) { margin-left: 0.8em; margin-right: 0.8em; }
+.tabs:has(.tab-section:target) .tab-section:not(:target) { display: none; }
+button { font: inherit; padding: 0.4em 0.9em; border: 1px solid var(--line); background: var(--shade); color: var(--fg); border-radius: 4px; cursor: pointer; }
+
+/* Issue tree: nested divs only, so branches are added or removed without computing coordinates */
+.fig{overflow-x:auto}.tree{display:flex;align-items:center;min-width:920px;line-height:1.45}
+.node{border:1px solid #789;border-radius:4px;background:#f4f6f8;color:#222;padding:8px 12px;box-sizing:border-box;flex:none}
+.root{width:190px;background:#e8eef5;font-weight:600}.branch{width:235px}
+.leaf{width:400px;background:#fff;border-color:#bbb}.leaf.first{background:#fff6dd;border-color:#c90}
+.dim{display:block;font-size:13px;font-weight:400;color:#555;margin-top:4px}
+.kids{position:relative;margin-left:22px}.kids::before{content:"";position:absolute;left:-22px;top:50%;width:22px;border-top:1px solid #999}
+.kid{position:relative;display:flex;align-items:center;padding:4px 0 4px 22px}
+.kid::before{content:"";position:absolute;left:0;top:50%;width:22px;border-top:1px solid #999}
+.kid::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid #999}
+.kid:first-child::after{top:50%}.kid:last-child::after{bottom:50%}.kid:only-child::after{display:none}
+
+body{max-width:1240px;margin:0 auto}
+.state{color:var(--muted)}.q{font-size:1.15rem;font-weight:600;border-left:4px solid #789;padding:.3em .8em}
+.tag{display:inline-block;font-size:12px;border:1px solid #888;border-radius:3px;padding:0 5px;margin-left:4px;color:#333;background:#fff;font-weight:400}
+.tag.new{background:#dff0ff;border-color:#3a7ab8}
+.leaf{width:470px}
+th:first-child,td:first-child{min-width:7em}
+</style></head><body>
+<!-- Copy this file and replace every [[...]]; delete this comment. Delete the parts marked "decision only" for exploratory work. Keep the headings, their numbers and their order; a deleted part leaves a gap in the numbers. Update this file in place; before a large change store the old one in archive/. Add or remove a branch by copying or deleting one kid block. Every leaf question appears once in part 3. -->
+<h1>[[topic]]: issue tree</h1>
+<p class="state">[[date]] | [[awaiting confirmation, confirmed or needs update]] | [[exploratory or decision]]</p>
+<h2>1. Question to answer</h2>
+<p class="q">[[the same as in the problem statement]]</p>
+<h2>2. Issue tree</h2>
+<p>Options (decision only): [[option A]]; [[option B]]; [[keep things as they are]]</p>
+<figure style="margin:0"><div class="fig"><div class="tree"><div class="node root">[[short form of the question]]<span class="dim">split by [[criterion]]</span></div><div class="kids">
+<div class="kid"><div class="node branch"><strong>1 [[branch]]</strong><span class="dim">split by [[criterion]]</span></div><div class="kids">
+<div class="kid"><div class="node leaf first">1.1 [[question that facts can answer]]<span class="tag">from user</span></div></div>
+<div class="kid"><div class="node leaf">1.2 [[question that facts can answer]]<span class="tag new">from sources</span></div></div>
+</div></div>
+<div class="kid"><div class="node branch"><strong>2 [[branch]]</strong><span class="dim">split by [[criterion]]</span></div><div class="kids">
+<div class="kid"><div class="node leaf">2.1 [[question that facts can answer]]<span class="tag">assumed</span></div></div>
+<div class="kid"><div class="node leaf">2.2 [[question that facts can answer]]<span class="tag">from user</span></div></div>
+</div></div>
+</div></div></div><figcaption>Yellow marks priority. A tag gives where a branch comes from; a blue tag marks what the user had not mentioned and the sources showed.</figcaption></figure>
+<details><summary>Why each level is split this way</summary><div class="table-wrap"><table><thead><tr><th>Position</th><th>Split by</th><th>Reason</th></tr></thead><tbody>
+<tr><td>First level</td><td>[[criterion]]</td><td>[[why it suits this question and why the parts are complete together]]</td></tr>
+<tr><td>1</td><td>[[criterion]]</td><td>[[reason]]</td></tr>
+</tbody></table></div></details>
+<h2>3. Requirements and progress by branch</h2>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>Needed</th><th>Analysis and exhibit</th><th>Result that would change the choice (decision only)</th><th>Named cases or channels</th><th>State</th><th>Answer so far</th></tr></thead><tbody>
+<tr><td>1.1 (priority)</td><td>[[specific facts and how fine]]</td><td>[[which analysis, which judgment it can change, which chart or table it ends in; write "none" if facts only need checking]]</td><td>[[result]]</td><td>[[names; write "any" if there is none]]</td><td>open</td><td>[[one sentence; write "none" if there is none]]</td></tr>
+<tr><td>1.2, 2.1, 2.2</td><td>[[one row for branches with the same requirement]]</td><td>[[write "none" if no special analysis is needed]]</td><td>[[result]]</td><td>[[names]]</td><td>[[state]]</td><td>[[one sentence]]</td></tr>
+</tbody></table></div><p class="state">State: open, partly found, found, not found, needs interview. The basis is under the same number in the research notes.</p>
+<h2>4. Pruning</h2>
+<div class="table-wrap"><table><thead><tr><th>Branch or content</th><th>State</th><th>Reason and date</th></tr></thead><tbody>
+<tr><td>[[content]]</td><td>proposed cut</td><td>[[reason]]</td></tr>
+<tr><td>[[content]]</td><td>cut</td><td>[[reason and date]]</td></tr>
+</tbody></table></div>
+<h2>5. To confirm</h2>
+<ul><li>[[whether what is kept and what is cut is right]]</li></ul><p><strong>Information needed from the user:</strong> [[material, interviews or requester opinions the AI cannot obtain; write "none" if there is none]]</p><details><summary>Test record</summary><ul><li>[[which hard-to-place real material was tried, and what problem it showed]]</li><li>[[other splits considered and why they were not used]]</li></ul></details>
+<h2>Changes in this version</h2>
+<!-- keep this heading and table only for an update -->
+<div class="table-wrap"><table><thead><tr><th>Change</th><th>Reason</th><th>Affected content</th></tr></thead><tbody>
+<tr><td>[[what was changed]]</td><td>[[new material, user's opinion or change of scope]]</td><td>[[files that have to change with it]]</td></tr>
+</tbody></table></div>
+</body></html>

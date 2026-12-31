@@ -1,0 +1,12 @@
+{
+  "name": "strategy-research",
+  "owner": { "name": "fryderyk-lon" },
+  "metadata": { "description": "Skills for strategy, management and market research" },
+  "plugins": [
+    {
+      "name": "strategy-research",
+      "source": "./",
+      "description": "Takes a strategy, management or market question from the first request to a finished text."
+    }
+  ]
+}

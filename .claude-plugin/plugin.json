@@ -1,0 +1,9 @@
+{
+  "name": "strategy-research",
+  "displayName": "Strategy Research",
+  "version": "1.0.0",
+  "description": "Takes a strategy, management or market question from the first request to a finished text, for exploring a field or for making a decision. The user and the agent work from the same files.",
+  "author": { "name": "fryderyk-lon" },
+  "license": "MIT",
+  "repository": "https://github.com/fryderyk-lon/strategy-research"
+}
