@@ -1,12 +1,16 @@
 {
   "name": "strategy-research",
-  "owner": { "name": "fryderyk-lon" },
-  "metadata": { "description": "Skills for strategy, management and market research" },
+  "owner": {
+    "name": "fryderyk-lon"
+  },
+  "metadata": {
+    "description": "Skills for strategy, management and market research"
+  },
   "plugins": [
     {
       "name": "strategy-research",
       "source": "./",
-      "description": "Takes a strategy, management or market question from the first request to a finished text."
+      "description": "Make an AI agent your research partner on strategy, market and management questions: settle the question, check the evidence, judge the conclusions, get the report."
     }
   ]
 }
